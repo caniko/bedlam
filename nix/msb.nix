@@ -2,7 +2,6 @@
 # Bedlam's `microsandbox` SDK crate runs sandboxes via `msb` and needs the pair
 # MSB_PATH + MSB_LIBKRUNFW_PATH; agentd is embedded into msb (MSB_EMBED_ARTIFACTS_DIR).
 {pkgs}: let
-  inherit (pkgs) lib;
   version = "0.7.13";
   src = pkgs.fetchFromGitHub {
     owner = "superradcompany";
@@ -61,6 +60,7 @@
     buildFeatures = ["embed-binaries" "net" "ssh"];
     MSB_EMBED_ARTIFACTS_DIR = "${agentd}/bin";
     nativeBuildInputs = [pkgs.pkg-config];
+    buildInputs = with pkgs; [aws-lc sqlite zstd];
     doCheck = false;
     meta.mainProgram = "msb";
   };
